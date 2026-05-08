@@ -1,0 +1,31 @@
+<view class="page safe-bottom">
+  <view class="row" style="margin-bottom: 16rpx;">
+    <view class="col">
+      <view class="section-title" style="margin: 0;">门户</view>
+      <view class="muted" style="font-size: 24rpx;">卡片式导航，进入各独立子系统</view>
+    </view>
+    <view class="spacer"></view>
+    <view class="btn btn-ghost" style="height: 64rpx; padding: 0 18rpx;" bindtap="goAdmin">
+      配置
+    </view>
+  </view>
+
+  <view class="card" style="padding: 8rpx;">
+    <view wx:for="{{modules}}" wx:key="appKey" class="list-item" style="margin: 12rpx;" bindtap="onTapModule" data-appkey="{{item.appKey}}">
+      <view class="col" style="width: 100%;">
+        <view class="row">
+          <view style="font-size: 30rpx; font-weight: 700;">{{item.title}}</view>
+          <view class="spacer"></view>
+          <image src="../../images/arrow.svg" style="width: 28rpx; height: 28rpx; opacity: 0.5;"></image>
+        </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.description}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!modules.length}}" class="col" style="padding: 28rpx; align-items: center;">
+      <view style="font-size: 28rpx; font-weight: 700;">暂无启用模块</view>
+      <view class="muted" style="font-size: 24rpx; margin-top: 8rpx;">在配置管理中添加导航卡片</view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,36 @@
+<view class="page safe-bottom">
+  <view class="card" style="padding: 20rpx;">
+    <view class="row">
+      <image class="avatar" src="{{profile.avatarUrl || '/images/avatar.png'}}"></image>
+      <view class="col" style="margin-left: 16rpx;">
+        <view style="font-size: 32rpx; font-weight: 800;">{{profile.nickName || '未登录'}} </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">{{adminEnabled ? '管理员模式已开启' : '普通模式'}}</view>
+      </view>
+      <view class="spacer"></view>
+      <view wx:if="{{!profile.nickName}}" class="btn btn-primary" style="height: 64rpx; padding: 0 18rpx;" bindtap="mockLogin">登录</view>
+    </view>
+
+    <view class="divider" style="margin: 18rpx 0;"></view>
+
+    <view class="row" style="gap: 12rpx;">
+      <view class="btn btn-muted" style="flex: 1;" bindtap="goSgzzlb">三战</view>
+      <view class="btn btn-ghost" style="flex: 1;" bindtap="toggleAdmin">{{adminEnabled ? '关闭管理员' : '开启管理员'}}</view>
+    </view>
+  </view>
+
+  <view style="height: 16rpx;"></view>
+
+  <view class="card" style="padding: 8rpx;">
+    <view class="list-item" style="margin: 12rpx;" bindtap="goSgzzlb">
+      <view style="font-size: 28rpx; font-weight: 700;">进入三战子系统</view>
+      <view class="spacer"></view>
+      <image src="../../images/arrow.svg" style="width: 28rpx; height: 28rpx; opacity: 0.5;"></image>
+    </view>
+    <view wx:if="{{adminEnabled}}" class="list-item" style="margin: 12rpx;" bindtap="goAdmin">
+      <view style="font-size: 28rpx; font-weight: 700;">配置管理</view>
+      <view class="spacer"></view>
+      <image src="../../images/arrow.svg" style="width: 28rpx; height: 28rpx; opacity: 0.5;"></image>
+    </view>
+  </view>
+</view>
+

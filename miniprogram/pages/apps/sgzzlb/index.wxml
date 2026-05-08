@@ -1,0 +1,33 @@
+<view class="page safe-bottom">
+  <view class="card" style="padding: 18rpx 20rpx;">
+    <view style="font-size: 36rpx; font-weight: 900;">三国志战略版</view>
+    <view class="muted" style="font-size: 24rpx; margin-top: 8rpx;">抽卡记录与基础配置</view>
+  </view>
+
+  <view style="height: 16rpx;"></view>
+
+  <view class="card" style="padding: 8rpx;">
+    <view class="list-item" style="margin: 12rpx;" bindtap="goDraw">
+      <view class="col" style="width: 100%;">
+        <view class="row">
+          <view style="font-size: 30rpx; font-weight: 900;">记录抽卡</view>
+          <view class="spacer"></view>
+          <image src="../../../images/arrow.svg" style="width: 28rpx; height: 28rpx; opacity: 0.5;"></image>
+        </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">按账号与卡包记录抽卡结果</view>
+      </view>
+    </view>
+
+    <view class="list-item" style="margin: 12rpx;" bindtap="goAdminModule">
+      <view class="col" style="width: 100%;">
+        <view class="row">
+          <view style="font-size: 30rpx; font-weight: 900;">卡包/武将配置</view>
+          <view class="spacer"></view>
+          <image src="../../../images/arrow.svg" style="width: 28rpx; height: 28rpx; opacity: 0.5;"></image>
+        </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">维护卡包与橙卡图鉴（含核心卡）</view>
+      </view>
+    </view>
+  </view>
+</view>
+

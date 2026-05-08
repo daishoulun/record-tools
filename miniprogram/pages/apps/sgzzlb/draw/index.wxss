@@ -1,0 +1,67 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14rpx;
+}
+
+.slot {
+  height: 110rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.slot.empty {
+  background: #e5e7eb;
+}
+
+.slot.blue {
+  background: #2563eb;
+}
+
+.slot.purple {
+  background: #7c3aed;
+}
+
+.slot.orange {
+  background: #f59e0b;
+}
+
+.slot-text {
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 800;
+  text-align: center;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  line-height: 32rpx;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.hero-card {
+  height: 120rpx;
+  border-radius: 16rpx;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-card:active {
+  opacity: 0.85;
+}
+
+.hero-name {
+  font-size: 28rpx;
+  font-weight: 900;
+  color: #111827;
+}
+

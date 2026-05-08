@@ -1,0 +1,40 @@
+<view class="page safe-bottom">
+  <view class="row" style="margin-bottom: 16rpx;">
+    <view class="col">
+      <view class="section-title" style="margin: 0;">配置管理</view>
+      <view class="muted" style="font-size: 24rpx;">先选模块，再管理对应配置</view>
+    </view>
+  </view>
+
+  <view class="card" style="padding: 8rpx;">
+    <view class="list-item" style="margin: 12rpx;" bindtap="openModule" data-appkey="__portal__">
+      <view class="col" style="width: 100%;">
+        <view class="row">
+          <view style="font-size: 30rpx; font-weight: 800;">门户导航</view>
+          <view class="spacer"></view>
+          <image src="../../images/arrow.svg" style="width: 28rpx; height: 28rpx; opacity: 0.5;"></image>
+        </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">管理门户卡片、排序与跳转</view>
+      </view>
+    </view>
+
+    <view class="divider" style="margin: 6rpx 12rpx;"></view>
+
+    <view wx:for="{{modules}}" wx:key="appKey" class="list-item" style="margin: 12rpx;" bindtap="openModule" data-appkey="{{item.appKey}}">
+      <view class="col" style="width: 100%;">
+        <view class="row">
+          <view style="font-size: 30rpx; font-weight: 800;">{{item.title}}</view>
+          <view class="spacer"></view>
+          <view class="chip {{item.enabled ? 'chip-on' : ''}}">{{item.enabled ? '启用' : '停用'}}</view>
+        </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.description}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!adminEnabled}}" class="card-flat" style="padding: 18rpx 20rpx; margin-top: 16rpx;">
+    <view style="font-weight: 800;">管理员模式未开启</view>
+    <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">你仍可预览页面，但建议在“用户”页开启管理员模式后再进行实际维护。</view>
+  </view>
+</view>
+

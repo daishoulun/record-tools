@@ -1,0 +1,157 @@
+<view class="page safe-bottom">
+  <view class="card" style="padding: 16rpx;">
+    <view style="font-size: 34rpx; font-weight: 900;">{{title}}</view>
+    <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">{{subtitle}}</view>
+
+    <view style="height: 14rpx;"></view>
+    <view class="seg">
+      <view wx:for="{{tabs}}" wx:key="key" class="seg-item {{activeTab===item.key ? 'seg-item-on' : ''}}" bindtap="switchTab" data-key="{{item.key}}">
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 16rpx;"></view>
+
+  <view wx:if="{{activeTab==='portal'}}" class="card" style="padding: 8rpx;">
+    <view class="row" style="padding: 12rpx 12rpx 6rpx;">
+      <view class="muted" style="font-size: 24rpx;">{{isPortal ? '管理门户导航卡片' : '管理该模块入口卡片'}}</view>
+      <view class="spacer"></view>
+      <view wx:if="{{isPortal}}" class="btn btn-primary" style="height: 64rpx; padding: 0 18rpx;" bindtap="openPortalEditor" data-mode="create">新增</view>
+      <view wx:if="{{!isPortal}}" class="btn btn-primary" style="height: 64rpx; padding: 0 18rpx;" bindtap="openPortalEditor" data-mode="edit" data-appkey="{{appKey}}">编辑</view>
+    </view>
+
+    <view wx:for="{{portalModules}}" wx:key="appKey" class="list-item" style="margin: 12rpx;" bindtap="openPortalEditor" data-mode="edit" data-appkey="{{item.appKey}}">
+      <view class="col" style="width: 100%;">
+        <view class="row">
+          <view style="font-size: 30rpx; font-weight: 800;">{{item.title}}</view>
+          <view class="spacer"></view>
+          <switch checked="{{item.enabled}}" bindchange="togglePortalEnabled" data-appkey="{{item.appKey}}" color="#2F6BFF" />
+        </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.description}}</view>
+        <view class="muted" style="font-size: 22rpx; margin-top: 6rpx;">{{item.route || '未设置跳转'}} · sort {{item.sort}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab==='packs'}}" class="card" style="padding: 8rpx;">
+    <view class="row" style="padding: 12rpx 12rpx 6rpx;">
+      <view class="muted" style="font-size: 24rpx;">管理卡包（用于抽卡记录的分类）</view>
+      <view class="spacer"></view>
+      <view class="btn btn-primary" style="height: 64rpx; padding: 0 18rpx;" bindtap="openPackEditor" data-mode="create">新增</view>
+    </view>
+    <view wx:for="{{packs}}" wx:key="packKey" class="list-item" style="margin: 12rpx;" bindtap="openPackEditor" data-mode="edit" data-packkey="{{item.packKey}}">
+      <view style="font-size: 30rpx; font-weight: 800;">{{item.name}}</view>
+      <view class="spacer"></view>
+      <switch checked="{{item.enabled}}" bindchange="togglePackEnabled" data-packkey="{{item.packKey}}" color="#2F6BFF" />
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab==='heroes'}}" class="card" style="padding: 12rpx;">
+    <view class="row" style="gap: 12rpx;">
+      <view class="input" style="flex: 1; padding: 0 16rpx; display: flex; align-items: center;">
+        <input placeholder="搜索武将名称" value="{{heroQuery}}" bindinput="onHeroQuery" style="width: 100%;" />
+      </view>
+      <view class="btn btn-primary" style="height: 76rpx;" bindtap="openHeroEditor" data-mode="create">添加武将</view>
+    </view>
+
+    <view style="height: 10rpx;"></view>
+    <scroll-view scroll-x="true" style="white-space: nowrap;">
+      <view class="row" style="gap: 10rpx;">
+        <view wx:for="{{campTabs}}" wx:key="key" class="chip {{heroCamp===item.key ? 'chip-on' : ''}}" bindtap="setHeroCamp" data-key="{{item.key}}" style="display: inline-flex;">{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view style="height: 10rpx;"></view>
+    <view wx:for="{{heroes}}" wx:key="id" class="list-item" style="margin: 12rpx 0;" bindtap="openHeroEditor" data-mode="edit" data-id="{{item.id}}">
+      <view class="col" style="flex: 1;">
+        <view class="row" style="gap: 10rpx;">
+          <view style="font-size: 30rpx; font-weight: 800;">{{item.name}}</view>
+          <view class="chip" style="background: #dbeafe; color: #1e40af;">{{item.camp || '未知'}} </view>
+        </view>
+        <view class="muted" style="font-size: 24rpx; margin-top: 6rpx;">{{item.isCore ? '核心卡' : '普通'}} · {{item.enabled ? '启用' : '停用'}}</view>
+      </view>
+      <view class="col" style="align-items: flex-end; gap: 10rpx;">
+        <view class="row" style="gap: 10rpx;">
+          <view class="muted" style="font-size: 24rpx;">设为核心</view>
+          <switch checked="{{item.isCore}}" bindchange="toggleHeroCore" data-id="{{item.id}}" color="#F59E0B" />
+        </view>
+        <view class="btn btn-danger" style="height: 60rpx; padding: 0 16rpx;" bindtap="deleteHero" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showEditor}}" class="modal-mask" bindtap="closeEditor">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="row" style="margin-bottom: 12rpx;">
+        <view style="font-size: 32rpx; font-weight: 900;">{{editorTitle}}</view>
+        <view class="spacer"></view>
+        <view class="btn btn-muted" style="height: 60rpx; padding: 0 16rpx;" bindtap="closeEditor">关闭</view>
+      </view>
+
+      <view wx:if="{{editorType==='portal'}}" class="col" style="gap: 12rpx;">
+        <view class="muted" style="font-size: 24rpx;">appKey（用于模块唯一标识）</view>
+        <input class="input" value="{{form.appKey}}" placeholder="例如 sgzzlb" bindinput="bindForm" data-field="appKey" />
+        <view class="muted" style="font-size: 24rpx;">标题</view>
+        <input class="input" value="{{form.title}}" placeholder="例如 三国志战略版" bindinput="bindForm" data-field="title" />
+        <view class="muted" style="font-size: 24rpx;">描述</view>
+        <input class="input" value="{{form.description}}" placeholder="一句话说明" bindinput="bindForm" data-field="description" />
+        <view class="muted" style="font-size: 24rpx;">跳转路由</view>
+        <input class="input" value="{{form.route}}" placeholder="例如 /pages/apps/sgzzlb/index" bindinput="bindForm" data-field="route" />
+        <view class="row" style="gap: 16rpx;">
+          <view class="col" style="flex: 1;">
+            <view class="muted" style="font-size: 24rpx;">排序</view>
+            <input class="input" type="number" value="{{form.sort}}" placeholder="10" bindinput="bindForm" data-field="sort" />
+          </view>
+          <view class="col" style="flex: 1;">
+            <view class="muted" style="font-size: 24rpx;">启用</view>
+            <switch checked="{{form.enabled}}" bindchange="bindSwitch" data-field="enabled" color="#2F6BFF" />
+          </view>
+        </view>
+        <view class="row" style="gap: 12rpx; margin-top: 8rpx;">
+          <view class="btn btn-primary" style="flex: 1;" bindtap="savePortal">保存</view>
+          <view wx:if="{{form.appKey && form.appKey !== 'sgzzlb'}}" class="btn btn-danger" style="flex: 1;" bindtap="deletePortal">删除</view>
+        </view>
+      </view>
+
+      <view wx:if="{{editorType==='pack'}}" class="col" style="gap: 12rpx;">
+        <view class="muted" style="font-size: 24rpx;">名称</view>
+        <input class="input" value="{{form.name}}" placeholder="例如 名将" bindinput="bindForm" data-field="name" />
+        <view class="row" style="gap: 16rpx;">
+          <view class="col" style="flex: 1;">
+            <view class="muted" style="font-size: 24rpx;">排序</view>
+            <input class="input" type="number" value="{{form.sort}}" placeholder="10" bindinput="bindForm" data-field="sort" />
+          </view>
+          <view class="col" style="flex: 1;">
+            <view class="muted" style="font-size: 24rpx;">启用</view>
+            <switch checked="{{form.enabled}}" bindchange="bindSwitch" data-field="enabled" color="#2F6BFF" />
+          </view>
+        </view>
+        <view class="row" style="gap: 12rpx; margin-top: 8rpx;">
+          <view class="btn btn-primary" style="flex: 1;" bindtap="savePack">保存</view>
+          <view wx:if="{{form.packKey}}" class="btn btn-danger" style="flex: 1;" bindtap="deletePack">删除</view>
+        </view>
+      </view>
+
+      <view wx:if="{{editorType==='hero'}}" class="col" style="gap: 12rpx;">
+        <view class="muted" style="font-size: 24rpx;">武将名称</view>
+        <input class="input" value="{{form.name}}" placeholder="例如 曹操" bindinput="bindForm" data-field="name" />
+        <view class="muted" style="font-size: 24rpx;">阵营</view>
+        <picker mode="selector" range="{{campOptions}}" bindchange="pickCamp">
+          <view class="input" style="display: flex; align-items: center;">{{form.camp || '选择阵营'}} </view>
+        </picker>
+        <view class="row" style="gap: 16rpx;">
+          <view class="col" style="flex: 1;">
+            <view class="muted" style="font-size: 24rpx;">启用</view>
+            <switch checked="{{form.enabled}}" bindchange="bindSwitch" data-field="enabled" color="#2F6BFF" />
+          </view>
+          <view class="col" style="flex: 1;">
+            <view class="muted" style="font-size: 24rpx;">核心</view>
+            <switch checked="{{form.isCore}}" bindchange="bindSwitch" data-field="isCore" color="#F59E0B" />
+          </view>
+        </view>
+        <view class="btn btn-primary" style="margin-top: 8rpx;" bindtap="saveHero">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

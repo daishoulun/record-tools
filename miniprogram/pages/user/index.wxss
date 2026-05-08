@@ -1,0 +1,7 @@
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 999rpx;
+  background: #f3f4f6;
+}
+
